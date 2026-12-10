@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BalasCepat demo</title>
 <meta name="claude:search" content="Interactive sales demo of a missed-call text-back service for small service businesses. A customer's phone call or WhatsApp call goes unanswered, an automatic chat reply asks what they need, offers time slots and books the job, while the owner's phone shows the new lead. Two phone mock-ups side by side with a step tracker, in Malay or English, with Android and iPhone setup options, plus pricing in ringgit.">
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<meta property="og:title" content="BalasCepat · Call terlepas jadi tempahan">
+<meta property="og:description" content="Bila anda tak sempat angkat call, BalasCepat terus WhatsApp pelanggan, tanya masalah dan tempah slot. Cuba demo interaktif.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1747d6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -25,7 +30,11 @@ h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margi
 h2{font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px;font-weight:800}
 .lede{margin:0;color:var(--muted);max-width:60ch;font-size:17px}
 .top{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end;justify-content:space-between;padding-bottom:20px}
-.brand{font-weight:800;color:var(--blue);margin-bottom:14px;font-size:17px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:25px;letter-spacing:-.02em;margin-bottom:18px;line-height:1}
+.brand b{color:var(--blue);font-weight:800}
+.mark{width:42px;height:42px;flex:none}
+.mark .dot{stroke:var(--bg)}
+.fmark{width:22px;height:22px;vertical-align:-5px;margin-right:6px}
 .ctrls{display:flex;flex-wrap:wrap;gap:10px}
 button{font:inherit;cursor:pointer}
 .btn{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
@@ -117,7 +126,15 @@ footer{border-top:1px solid var(--line)}
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <div class="brand">BalasCepat</div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="bcmark" viewBox="0 0 64 64">
+      <path fill="#1747d6" d="M18 6h30a14 14 0 0 1 14 14v18a14 14 0 0 1-14 14H27l-13 9a1.5 1.5 0 0 1-2.3-1.5L13 51.3A14 14 0 0 1 4 38V20A14 14 0 0 1 18 6z"/>
+      <path stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".55" d="M12 24h5M10 31h6"/>
+      <path fill="#fff" transform="translate(19 13) scale(1.3)" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+      <circle class="dot" cx="54" cy="10" r="8" fill="#f0453a" stroke-width="3"/>
+    </symbol>
+  </svg>
+  <div class="brand"><svg class="mark" role="img" aria-label="BalasCepat"><use href="#bcmark"/></svg><span>Balas<b>Cepat</b></span></div>
   <div class="top">
     <div>
       <h1 id="h1">Call terlepas jadi tempahan, dalam 10 saat.</h1>
@@ -181,7 +198,7 @@ footer{border-top:1px solid var(--line)}
   <p class="note" id="note">Demo: Sejuk Jaya Aircond, nombor telefon dan perbualan ini adalah contoh.</p>
 </div></section>
 
-<footer class="band"><div class="wrap"><b>BalasCepat</b> · <span id="foot">Trial percuma 14 hari untuk 5 syarikat pertama.</span></div></footer>
+<footer class="band"><div class="wrap"><svg class="fmark mark" aria-hidden="true"><use href="#bcmark"/></svg><b>BalasCepat</b> ·<span id="foot">Trial percuma 14 hari untuk 5 syarikat pertama.</span></div></footer>
 
 <script>
 {
