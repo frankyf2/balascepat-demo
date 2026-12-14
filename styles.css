@@ -311,7 +311,8 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .field { display: grid; gap: 6px; }
 .field label { font-weight: 600; font-size: var(--fs-sm); color: #fff; }
 .field input, .field select { font: 400 16px/1.4 var(--font); min-height: 48px; padding: 0 var(--s4); border-radius: var(--r-md); border: 1.5px solid rgb(255 255 255 / 0.35); background: rgb(255 255 255 / 0.1); color: #fff; }
-.field select option { color: #0d1730; }
+.field select { color-scheme: light; }
+.field select option { background: #fff; color: #0d1730; }
 .field input::placeholder { color: #c9d6ff; }
 .field input:focus-visible, .field select:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .field .err { color: #ffd2cd; font-size: var(--fs-xs); min-height: 1em; }
