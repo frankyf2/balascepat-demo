@@ -27,7 +27,12 @@
           <div><div class="t">BalasCepat <span>2:14 ptg</span></div><p>Maaf, kami tak sempat angkat tadi. Apa masalah aircond anda?</p></div>
         </div>
         <div class="note customer" data-step="3"><p>Aircond bocor, 2 unit, kondo di PJ</p></div>
-        <div class="note booked" data-step="4">
+        <div class="note reply" data-step="4">
+          <div class="ico"><i data-lucide="message-circle"></i></div>
+          <div><div class="t">BalasCepat <span>2:16 ptg</span></div><p>Bocor air · 2 unit · Petaling Jaya · Esok 10 pagi. <b class="est">Anggaran: RM240</b>. Betul semua ini?</p></div>
+        </div>
+        <div class="note customer" data-step="5"><p>Ya, sahkan</p></div>
+        <div class="note booked" data-step="6">
           <div class="ico"><i data-lucide="calendar-check"></i></div>
           <div><div class="t">Tempahan baru <span>2:17 ptg</span></div><p>Bocor air · 2 unit · Petaling Jaya · Esok 10 pagi · RM240</p></div>
         </div>
@@ -42,10 +47,13 @@
         <h2 id="h-video">Tengok BalasCepat dalam video 31 saat.</h2>
         <p>Tonton contoh: pelanggan call, BalasCepat balas di WhatsApp, dan kerja ditempah.</p>
       </div>
-      <video class="intro-video" controls playsinline preload="none" width="1920" height="1080" poster="video/balascepat-intro.jpg" aria-label="Video contoh BalasCepat: call terlepas dibalas di WhatsApp sehingga jadi tempahan">
+      <div class="intro-frame">
+      <video class="intro-video" id="introVideo" controls muted loop playsinline preload="none" width="1920" height="1080" poster="video/balascepat-intro.jpg" aria-label="Video contoh BalasCepat: call terlepas dibalas di WhatsApp sehingga jadi tempahan">
         <source src="video/balascepat-intro.mp4" type="video/mp4">
         <a href="video/balascepat-intro.mp4">Tonton video BalasCepat</a>
       </video>
+      <button class="sound-btn" id="soundBtn" type="button" hidden aria-label="Buka bunyi video"><i data-lucide="volume-x"></i><span>Buka bunyi</span></button>
+      </div>
     </div>
   </section>
 
@@ -70,7 +78,7 @@
           <ol>
             <li><time>2:14</time><p>Pelanggan call. Anda sedang pasang aircond di rumah lain.</p></li>
             <li><time>2:14</time><p>Dalam 10 saat, pelanggan dapat WhatsApp daripada kedai anda.</p></li>
-            <li><time>2:17</time><p>Masalah, kawasan dan slot disahkan dalam chat.</p></li>
+            <li><time>2:17</time><p>Masalah, slot dan anggaran harga disahkan dalam chat.</p></li>
             <li><time>2:17</time><p>Anda terima ringkasan tempahan di WhatsApp.</p></li>
           </ol>
         </div>

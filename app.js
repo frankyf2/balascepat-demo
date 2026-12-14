@@ -37,11 +37,31 @@ function playHero() {
   parts.forEach(p => p.classList.remove("in"));
   if (reduce) { parts.forEach(p => p.classList.add("in")); secs.textContent = "8"; return; }
   secs.textContent = "0";
-  const at = [300, 1100, 2900, 3900, 5000];
+  const at = [300, 1100, 2900, 3900, 5000, 6600, 7400];
   parts.forEach((p, i) => heroTimers.push(setTimeout(() => p.classList.add("in"), at[i])));
   for (let s = 1; s <= 8; s++) heroTimers.push(setTimeout(() => { secs.textContent = s; }, 1100 + s * 220));
 }
 if ($("handoff")) { $("replay").addEventListener("click", playHero); playHero(); }
+
+// ---------- Intro video: plays by itself, always muted until the visitor taps the sound button ----------
+if ($("introVideo")) {
+  const v = $("introVideo"), b = $("soundBtn");
+  let stopped = reduce; // visitors who ask for less motion start it themselves
+  v.controls = false; v.muted = true; b.hidden = false;
+  const play = () => v.play().catch(() => {});
+  const toggle = () => { stopped = !v.paused; stopped ? v.pause() : play(); };
+  new IntersectionObserver(es => { if (es.at(-1).isIntersecting) { stopped || play(); } else { v.pause(); v.muted = true; } }, { threshold: 0.4 }).observe(v);
+  v.tabIndex = 0;
+  v.addEventListener("click", toggle);
+  v.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); } });
+  b.addEventListener("click", () => { v.muted = !v.muted; if (!v.muted && v.paused) { stopped = false; play(); } });
+  v.addEventListener("volumechange", () => {
+    const label = v.muted ? "Buka bunyi" : "Tutup bunyi";
+    b.setAttribute("aria-label", label + " video");
+    b.innerHTML = `<i data-lucide="${v.muted ? "volume-x" : "volume-2"}"></i><span>${label}</span>`;
+    icons();
+  });
+}
 
 // ---------- How it works (Android / iPhone) ----------
 const HOW = {
@@ -71,19 +91,19 @@ if ($("how")) {
 // ---------- Who it's for ----------
 const WHO = [
   { id: "aircond", icon: "air-vent", label: "Aircond",
-    first: "Aircond saya bocor air", qs: ["Apa masalah aircond", "Rumah jenis apa", "Berapa unit", "Kawasan mana", "Slot yang sesuai"],
+    first: "Aircond saya bocor air", qs: ["Apa masalah aircond", "Rumah jenis apa", "Berapa unit", "Kawasan mana", "Slot yang sesuai", "Sahkan butiran dan harga"],
     sum: "Bocor air · 2 unit · Kondo, Petaling Jaya · Esok 10 pagi · RM240" },
   { id: "paip", icon: "wrench", label: "Plumber",
-    first: "Sinki dapur tersumbat, air naik", qs: ["Apa masalah paip", "Perlu datang segera?", "Rumah atau kedai", "Kawasan mana", "Slot yang sesuai"],
+    first: "Sinki dapur tersumbat, air naik", qs: ["Apa masalah paip", "Perlu datang segera?", "Rumah atau kedai", "Kawasan mana", "Slot yang sesuai", "Sahkan butiran dan harga"],
     sum: "Sinki tersumbat · Segera · Rumah, Cheras · Hari ini 5 petang · dari RM100" },
   { id: "klinik", icon: "stethoscope", label: "Klinik gigi",
-    first: "Nak buat appointment cuci gigi", qs: ["Rawatan apa", "Pesakit baru atau lama", "Nama pesakit", "Slot yang sesuai"],
+    first: "Nak buat appointment cuci gigi", qs: ["Rawatan apa", "Pesakit baru atau lama", "Nama pesakit", "Slot yang sesuai", "Sahkan butiran"],
     sum: "Cuci gigi · Pesakit baru · Sabtu 11 pagi" },
   { id: "salon", icon: "scissors", label: "Salon",
-    first: "Ada slot potong rambut hari ni?", qs: ["Servis apa", "Stylist pilihan", "Slot yang sesuai"],
+    first: "Ada slot potong rambut hari ni?", qs: ["Servis apa", "Stylist pilihan", "Slot yang sesuai", "Sahkan butiran"],
     sum: "Potong + cuci · Stylist: sesiapa · Hari ini 4 petang" },
   { id: "pest", icon: "bug", label: "Pest control",
-    first: "Banyak anai-anai kat pintu dapur", qs: ["Jenis serangga", "Rumah atau premis perniagaan", "Kawasan mana", "Slot pemeriksaan"],
+    first: "Banyak anai-anai kat pintu dapur", qs: ["Jenis serangga", "Rumah atau premis perniagaan", "Kawasan mana", "Slot pemeriksaan", "Sahkan butiran"],
     sum: "Anai-anai · Rumah teres, Kajang · Khamis 10 pagi · pemeriksaan" }
 ];
 function setWho(id, focus) {
@@ -132,6 +152,7 @@ const T = {
     sysmiss: "Panggilan tidak dijawab · 2:14 ptg", sysmissW: "Panggilan suara WhatsApp tidak dijawab · 2:14 ptg",
     greet: "Hi! Maaf, kami tak sempat angkat call tadi. Team kami tengah buat kerja di rumah pelanggan.\n\nSaya pembantu Sejuk Jaya Aircond. Apa masalah aircond anda?",
     q2: "Baik. Rumah jenis apa?", q3: "Berapa unit aircond?", q4: "Kawasan mana ya?", q5: "Slot teknisyen yang masih kosong:",
+    check: (p, h, u, a, s, rm) => `Betul semua ini?\n\n${p} · ${u}\n${h} · ${a}\n${s}\n<b class="est">Anggaran: RM${rm}</b>`, confirm: ["Ya, sahkan", "Tukar"], redo: "Baik, kita mula semula. Apa masalah aircond anda?",
     done: (p, h, u, a, s, rm) => `Siap, sudah ditempah!\n\n${p} · ${u}\n${h} · ${a}\n${s}\nAnggaran: RM${rm} (harga akhir selepas pemeriksaan)\n\nTeknisyen akan WhatsApp 30 minit sebelum sampai. Terima kasih!`,
     problems: [["Aircond bocor air", 120], ["Aircond tak sejuk", 150], ["Servis biasa", 80], ["Pasang aircond baru", 350]],
     homes: ["Rumah teres", "Kondo / apartmen", "Rumah semi-D / banglo", "Kedai / pejabat"],
@@ -140,12 +161,13 @@ const T = {
     stats: ["Call terlepas", "Dibalas automatik", "Ditempah", "Kerja diselamatkan"],
     missed: "Call terlepas", missedW: "Call WhatsApp terlepas", chatting: "AI sedang berbual…", booked: "Ditempah",
     old: [["9:42 pg", "013-555 2741", "Servis biasa · 2 unit · Puchong", "Hari ini, 4 ptg · RM160", 1], ["11:05 pg", "017-555 9038", "Aircond tak sejuk · Cheras", "Belum tempah, susulan esok", 0]],
-    steps: [["phone-missed", "Call terlepas", "Pelanggan call biasa atau WhatsApp, team anda sibuk."], ["message-circle", "WhatsApp automatik", "Dalam 10 saat pelanggan dapat mesej."], ["list-checks", "AI tanya dan beri slot", "Masalah, premis, unit, kawasan dan masa."], ["calendar-check", "Tempahan masuk", "Anda dapat ringkasan dengan anggaran harga."]] },
+    steps: [["phone-missed", "Call terlepas", "Pelanggan call biasa atau WhatsApp, team anda sibuk."], ["message-circle", "WhatsApp automatik", "Dalam 10 saat pelanggan dapat mesej."], ["list-checks", "AI tanya, pelanggan sahkan", "Masalah, premis, unit, kawasan, masa dan anggaran harga."], ["calendar-check", "Tempahan masuk", "Anda dapat ringkasan dengan anggaran harga."]] },
   en: { auto: "Autoplay", again: "Restart demo", tc: "Customer", to: "Owner", lc: "Customer's phone", lo: "Shop owner's phone", biz: "Business account", oday: "Sejuk Jaya Aircond · Today",
     cn: "Phone call", cw: "WhatsApp call", calling: "Calling…", callingW: "WhatsApp voice call…", noans: "No answer",
     sysmiss: "Missed call · 2:14 pm", sysmissW: "Missed WhatsApp voice call · 2:14 pm",
     greet: "Hi! Sorry we couldn't pick up just now. Our team is on a job at a customer's home.\n\nI'm the Sejuk Jaya Aircond assistant. What's the problem with your aircond?",
     q2: "Got it. What type of property is it?", q3: "How many aircond units?", q4: "Which area are you in?", q5: "Technician slots still open:",
+    check: (p, h, u, a, s, rm) => `Is this all correct?\n\n${p} · ${u}\n${h} · ${a}\n${s}\n<b class="est">Estimate: RM${rm}</b>`, confirm: ["Yes, confirm", "Change"], redo: "No problem, let's start again. What's the problem with your aircond?",
     done: (p, h, u, a, s, rm) => `Done, you're booked!\n\n${p} · ${u}\n${h} · ${a}\n${s}\nEstimate: RM${rm} (final price after inspection)\n\nThe technician will WhatsApp you 30 minutes before arriving. Thank you!`,
     problems: [["Aircond leaking water", 120], ["Aircond not cold", 150], ["Regular service", 80], ["New aircond install", 350]],
     homes: ["Terrace house", "Condo / apartment", "Semi-D / bungalow", "Shop / office"],
@@ -154,10 +176,10 @@ const T = {
     stats: ["Missed calls", "Auto-replied", "Booked", "Jobs saved"],
     missed: "Missed call", missedW: "Missed WhatsApp call", chatting: "AI is chatting…", booked: "Booked",
     old: [["9:42 am", "013-555 2741", "Regular service · 2 units · Puchong", "Today, 4 pm · RM160", 1], ["11:05 am", "017-555 9038", "Aircond not cold · Cheras", "Not booked, follow up tomorrow", 0]],
-    steps: [["phone-missed", "Call missed", "A customer phones or WhatsApp-calls while you're busy."], ["message-circle", "Automatic WhatsApp", "Within 10 seconds they get a message."], ["list-checks", "AI asks and offers slots", "Problem, property, units, area and time."], ["calendar-check", "Booking comes in", "You get a summary with a price estimate."]] }
+    steps: [["phone-missed", "Call missed", "A customer phones or WhatsApp-calls while you're busy."], ["message-circle", "Automatic WhatsApp", "Within 10 seconds they get a message."], ["list-checks", "AI asks, customer confirms", "Problem, property, units, area, time and price estimate."], ["calendar-check", "Booking comes in", "You get a summary with a price estimate."]] }
 };
 let L = "ms", ct = "n", auto = false, timers = [], pick = [], stats = [2, 2, 1, 160];
-const PATH = [0, 1, 1, 1, 0];
+const PATH = [0, 1, 1, 1, 0, 0];
 const wait = (ms, f) => timers.push(setTimeout(f, ms));
 const t = () => T[L];
 
@@ -177,31 +199,41 @@ function bot(text, opts, q) {
     add(`<div class="b">${text}<time>2:14</time></div>`);
     if (opts) {
       add(`<div class="opts" id="o${q}">${opts.map((o, k) => `<button class="opt" data-q="${q}" data-k="${k}">${o}</button>`).join("")}</div>`);
-      if (auto) wait(1500, () => choose(q, PATH[q]));
+      if (auto) wait(q === 5 ? 2600 : 1500, () => choose(q, PATH[q]));
     }
   });
 }
-function ask(q) {
+// What the customer picked: problem, home, units, area, slot, price
+function picked() {
+  const x = t(), p = x.problems[pick[0]], u = x.units[pick[2]];
+  return [p[0], x.homes[pick[1]], u[0], x.areas[pick[3]], x.slots[pick[4]], p[1] * u[1]];
+}
+function ask(q, again) {
   const x = t();
-  if (q === 0) bot(x.greet, x.problems.map(p => p[0]), 0);
+  if (q === 0) bot(again ? x.redo : x.greet, x.problems.map(p => p[0]), 0);
   if (q === 1) bot(x.q2, x.homes, 1);
   if (q === 2) bot(x.q3, x.units.map(u => u[0]), 2);
   if (q === 3) bot(x.q4, x.areas, 3);
   if (q === 4) bot(x.q5, x.slots, 4);
+  if (q === 5) bot(x.check(...picked()), x.confirm, 5);
 }
 function choose(q, k) {
   const box = $("o" + q); if (!box || box.dataset.used) return;
   box.dataset.used = 1; box.querySelectorAll("button").forEach(b => b.disabled = true);
   const x = t(); pick[q] = k;
-  const label = [x.problems, x.homes, x.units, x.areas, x.slots][q][k];
+  const label = [x.problems, x.homes, x.units, x.areas, x.slots, x.confirm][q][k];
   add(`<div class="b me">${Array.isArray(label) ? label[0] : label}<time>2:14</time></div>`);
-  if (q < 4) { wait(500, () => ask(q + 1)); return; }
-  const p = x.problems[pick[0]], h = x.homes[pick[1]], u = x.units[pick[2]], a = x.areas[pick[3]], s = x.slots[pick[4]], rm = p[1] * u[1];
+  if (q < 5) { wait(500, () => ask(q + 1)); return; }
+  if (k === 1) { // "Tukar": ask everything again
+    pick = []; document.querySelectorAll("#msgs .opts").forEach(o => o.removeAttribute("id"));
+    wait(500, () => ask(0, true)); return;
+  }
+  const [p, h, u, a, s, rm] = picked();
   wait(500, () => {
-    bot(x.done(p[0], h, u[0], a, s, rm));
+    bot(x.done(p, h, u, a, s, rm));
     wait(reduce ? 600 : 1400, () => {
       setStep(3); stats[2]++; stats[3] += rm; drawStats();
-      drawFeed(leadHTML("2:14", "012-555 0182", `${ct === "w" ? x.cw : x.cn} · ${p[0]} · ${u[0]} · ${h} · ${a}`, `${x.booked} · ${s} · RM${rm}`, "ok", true));
+      drawFeed(leadHTML("2:14", "012-555 0182", `${ct === "w" ? x.cw : x.cn} · ${p} · ${u} · ${h} · ${a}`, `${x.booked} · ${s} · RM${rm}`, "ok", true));
       if (matchMedia("(max-width:680px)").matches) wait(1200, () => tab("o"));
       auto = false; $("auto").disabled = false;
     });
