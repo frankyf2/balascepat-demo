@@ -316,7 +316,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .field input:focus-visible, .field select:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 .field .err { color: #ffd2cd; font-size: var(--fs-xs); min-height: 1em; }
 html:not(.has-contact) .contact-only { display: none; }
-.has-contact .no-contact { display: none; }
+.has-contact .no-contact { display: none !important; }
 .cta .demo-cta { display: flex; flex-wrap: wrap; gap: var(--s3); }
 
 .btn-on-accent { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.5); }
@@ -363,6 +363,8 @@ html:not(.has-contact) .contact-only { display: none; }
 .footer nav { display: flex; flex-wrap: wrap; gap: var(--s4); }
 .footer nav a { color: var(--ink-muted); text-decoration: none; font-size: var(--fs-sm); }
 @media (hover: hover) and (pointer: fine) { .footer nav a:hover { color: var(--ink); } }
+
+.foot-wa { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; font-weight: 700; font-size: var(--fs-sm); text-decoration: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {

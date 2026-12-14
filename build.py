@@ -73,6 +73,7 @@ TEMPLATE = """<!DOCTYPE html>
     <nav aria-label="Pautan bawah">
 {footnav}
     </nav>
+    <a class="foot-wa" href="https://wa.me/60196359384?text=Hi%2C%20saya%20berminat%20dengan%20BalasCepat."><i data-lucide="message-circle"></i>WhatsApp 019-635 9384</a>
     <p class="small">© <span id="year">2026</span> BalasCepat</p>
   </div>
 </footer>

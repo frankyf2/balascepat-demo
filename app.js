@@ -2,7 +2,7 @@
 // ---------------------------------------------------------------
 // Settings: put your WhatsApp number here (international format, digits only,
 // e.g. "60123456789") to switch on the "Cuba percuma 14 hari" form and buttons.
-const CONTACT_WHATSAPP = "";
+const CONTACT_WHATSAPP = "60196359384"; // also in the footer link in build.py
 // ---------------------------------------------------------------
 
 const $ = id => document.getElementById(id);
