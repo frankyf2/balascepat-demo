@@ -138,6 +138,10 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .timer .lucide { width: 16px; height: 16px; }
 .replay { position: absolute; right: 12px; bottom: 12px; }
 
+/* ---------- Intro video ---------- */
+.intro { padding-top: 0; }
+.intro-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface-2); box-shadow: var(--shadow); }
+
 /* ---------- Before / after ---------- */
 .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
 .lane { border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--s6); background: var(--bg); }
